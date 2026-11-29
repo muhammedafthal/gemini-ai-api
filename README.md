@@ -177,6 +177,33 @@ Analyzes customer reviews using Gemini and extracts sentiment, delivery feedback
 | 502 | Invalid or empty AI response |
 | 500 | Internal server or AI service error |
 
+## Automated Testing
+
+This project uses **pytest** and **FastAPI TestClient** to perform automated API testing without starting a live server.
+
+### Install testing dependencies
+
+```bash
+pip install pytest httpx
+```
+
+### Run automated tests
+
+```bash
+pytest -v
+```
+
+### Test Coverage
+
+The automated tests cover:
+
+- Request validation and invalid inputs.
+- Successful AI responses using mocked Gemini API calls.
+- Customer feedback sentiment and structured response validation.
+- Empty AI responses.
+- Invalid API key handling.
+- Rate-limit and server-error handling.
+
 ## Interactive API Documentation
 
 After starting the application, visit:
@@ -194,6 +221,7 @@ gemini-api-fastapi/
 ├── .env                # Environment variables (API key)
 ├── .gitignore          # Files excluded from Git
 ├── main.py             # FastAPI application
+├── test_main.py        # Automated API tests
 ├── README.md           # Project documentation
 └── requirements.txt    # Project dependencies
 ```
